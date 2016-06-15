@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\login_popup\Plugin\Block\RegisterFormPopup.
- */
-
 namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
