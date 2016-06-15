@@ -9,7 +9,6 @@ namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Url;
-use Drupal\user\Plugin\views\filter\Current;
 
 
 /**
