@@ -4,6 +4,7 @@ namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Url;
+use \Drupal\Core\Link;
 
 
 /**
@@ -34,11 +35,11 @@ class LoginAndRegisterPopup extends BlockBase {
     );
     $url_register->setOptions($link_options);
     $url_login->setOptions($link_options);
-    $link_register = \Drupal::l(t('Register'), $url_register);
-    $link_login = \Drupal::l(t('Log in'), $url_login);
+    $link_register = Link::fromTextAndUrl(t('Register'), $url_register)->toString();
+    $link_login = Link::fromTextAndUrl(t('Log in'), $url_login)->toString();
     $build = [];
     if (\Drupal::currentUser()->isAnonymous()) {
-      $build['login_register_popup_block']['#markup'] = '<div class="Login-Register-popup-link"><span>' . $link_login . '</span> <span>' . $link_register . '</span></div>';
+      $build['login_register_popup_block']['#markup'] = '<div class="Login-Register-popup-link"><span>' . $link_login . '</span> | <span>' . $link_register . '</span></div>';
     }
       $build['login_register_popup_block']['#attached']['library'][] = 'core/drupal.dialog.ajax';
 

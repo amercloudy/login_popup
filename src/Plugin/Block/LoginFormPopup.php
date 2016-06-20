@@ -4,6 +4,7 @@ namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Url;
+use \Drupal\Core\Link;
 
 
 /**
@@ -32,7 +33,7 @@ class LoginFormPopup extends BlockBase {
       ),
     );
     $url->setOptions($link_options);
-    $link = \Drupal::l(t('Log in'), $url);
+    $link = Link::fromTextAndUrl(t('Log in'), $url)->toString();
     $build = [];
     if (\Drupal::currentUser()->isAnonymous()) {
       $build['login_popup_block']['#markup'] = '<div class="Login-popup-link">' . $link . '</div>';

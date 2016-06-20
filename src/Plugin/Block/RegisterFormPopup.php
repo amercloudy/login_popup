@@ -4,6 +4,7 @@ namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Url;
+use \Drupal\Core\Link;
 
 
 /**
@@ -32,7 +33,7 @@ class RegisterFormPopup extends BlockBase {
       ),
     );
     $url->setOptions($link_options);
-    $link = \Drupal::l(t('Register'), $url);
+    $link = Link::fromTextAndUrl(t('Register'), $url)->toString();
     $build = [];
     if (\Drupal::currentUser()->isAnonymous()) {
       $build['register_popup_block']['#markup'] = '<div class="Register-popup-link">' . $link . '</div>';
