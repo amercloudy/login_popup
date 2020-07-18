@@ -9,7 +9,8 @@ CONTENTS OF THIS FILE
 
 INTRODUCTION
 -----------
-This module will provide simple Login and Register link as a block plugin, which will load the Drupal Login form and Register form in a popup.
+This module will provide simple Login and Register link as a block plugin,
+which will load the Drupal Login form and Register form in a popup.
 
 
 REQUIREMENTS

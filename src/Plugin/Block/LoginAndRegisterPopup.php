@@ -4,12 +4,14 @@ namespace Drupal\login_popup\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormBuilderInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\Renderer;
 use Drupal\Core\Session\AccountProxy;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Provides a 'LoginAndRegisterPopup' block.
@@ -43,6 +45,13 @@ class LoginAndRegisterPopup extends BlockBase implements ContainerFactoryPluginI
   protected $renderer;
 
   /**
+   * The request stack.
+   *
+   * @var \Symfony\Component\HttpFoundation\RequestStack
+   */
+  protected $requestStack;
+
+  /**
    * Constructs a new WelcomeUserNameBlock.
    *
    * @param array $configuration
@@ -57,12 +66,15 @@ class LoginAndRegisterPopup extends BlockBase implements ContainerFactoryPluginI
    *   The current_user service.
    * @param \Drupal\Core\Render\Renderer $renderer
    *   The renderer service.
+   * @param \Symfony\Component\HttpFoundation\RequestStack $request_stack
+   *   The request stack.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, FormBuilderInterface $form_builder, AccountProxy $currentUser, Renderer $renderer) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, FormBuilderInterface $form_builder, AccountProxy $currentUser, Renderer $renderer, RequestStack $request_stack) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->formBuilder = $form_builder;
     $this->currentUser = $currentUser;
     $this->renderer = $renderer;
+    $this->requestStack = $request_stack;
   }
 
   /**
@@ -75,16 +87,47 @@ class LoginAndRegisterPopup extends BlockBase implements ContainerFactoryPluginI
       $plugin_definition,
       $container->get('form_builder'),
       $container->get('current_user'),
-      $container->get('renderer')
+      $container->get('renderer'),
+      $container->get('request_stack')
     );
   }
 
   /**
    * {@inheritdoc}
    */
+  public function defaultConfiguration() {
+    return ['show_logout_link' => FALSE];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockForm($form, FormStateInterface $form_state) {
+    $form = parent::blockForm($form, $form_state);
+    $config = $this->getConfiguration();
+    $form['show_logout_link'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show Logout Link'),
+      '#default_value' => !empty($config['show_logout_link']) ? $config['show_logout_link'] : FALSE,
+    ];
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockSubmit($form, FormStateInterface $form_state) {
+    $this->setConfigurationValue('show_logout_link', $form_state->getValue('show_logout_link'));
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function build() {
+    $base_url = $this->requestStack->getCurrentRequest()->getSchemeAndHttpHost();
     $url_register = Url::fromRoute('user.register');
     $url_login = Url::fromRoute('user.login');
+    $config = $this->getConfiguration();
     $link_options = [
       'attributes' => [
         'class' => [
@@ -101,6 +144,11 @@ class LoginAndRegisterPopup extends BlockBase implements ContainerFactoryPluginI
     $build = [];
     if ($this->currentUser->isAnonymous()) {
       $build['login_register_popup_block']['#markup'] = '<div class="Login-Register-popup-link"><span>' . $link_login . '</span> | <span>' . $link_register . '</span></div>';
+    }
+    else {
+      if ($config['show_logout_link']) {
+        $build['login_register_popup_block']['#markup'] = '<div class="Login-Register-popup-link"><span><a href=" ' . $base_url . '/user/logout">Log out</a></div>';
+      }
     }
     $build['login_register_popup_block']['#attached']['library'][] = 'core/drupal.dialog.ajax';
 
