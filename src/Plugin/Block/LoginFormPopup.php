@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * @Block(
  *  id = "login_form_popup",
- *  admin_label = @Translation("Login form popup"),
+ *  admin_label = @Translation("Login Form Popup"),
  * )
  */
 class LoginFormPopup extends BlockBase implements ContainerFactoryPluginInterface {
