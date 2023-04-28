@@ -1,6 +1,5 @@
 name: Login Popup
 type: module
 description: This module gives the provision to get the login form in a popup.
-core: 8.x
-core_version_requirement: ^8 || ^9
+core_version_requirement: ^8 || ^9 || ^10
 package: Login
