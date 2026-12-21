@@ -1,0 +1,9 @@
+{
+  "name": "drupal/login_popup",
+  "description": "Login Popup Drupal module with Drupal 11 compatibility fixes.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^11"
+  }
+}
